@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily move of old entries of ~/Downloads into ~/Downloads/@OLD
+
+[Timer]
+OnCalendar=daily
+# The last run is kept on disk, a run missed while the machine was off follows at the next start
+Persistent=true
+
+[Install]
+WantedBy=timers.target

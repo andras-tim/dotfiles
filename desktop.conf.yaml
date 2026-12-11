@@ -18,6 +18,10 @@
     ~/.xbindkeysrc: xbindkeysrc
     ~/.Xdefaults: Xdefaults
 
+    # systemd user units
+    ~/.config/systemd/user/archive-old-downloads.service: systemd/archive-old-downloads.service
+    ~/.config/systemd/user/archive-old-downloads.timer: systemd/archive-old-downloads.timer
+
     # Distro GUI - Xfce
     ~/.config/xfce4/xfconf/xfce-perchannel-xml/keyboard-layout.xml: xfce4/keyboard-layout.xml
     ~/.config/xfce4/xfconf/xfce-perchannel-xml/keyboards.xml: xfce4/keyboards.xml
@@ -41,6 +45,7 @@
 
 - link:
     # Scripts
+    ~/bin/archive-old-downloads: bin/archive-old-downloads
     ~/bin/control-spotify: bin/control-spotify
     ~/bin/gitgui-fixup.sh: bin/gitgui-fixup.sh
     ~/bin/gk: bin/gk
@@ -62,6 +67,8 @@
     # Plain xrdb replaces the resource database, so ~/.Xresources (loaded by SDDM) is merged back.
     - command: [ '[ -z "${DISPLAY}" ] || { xrdb ~/.Xdefaults && xrdb -merge ~/.Xresources; }', "Applying GUI config" ]
       stdout: true
+      stderr: true
+    - command: [ '! command -v systemctl >/dev/null || { systemctl --user daemon-reload && systemctl --user enable --now archive-old-downloads.timer; }', "Enabling systemd user timers" ]
       stderr: true
     # The flatpak runtime has no cursor themes; point sandboxes at the host ones.
     - command: [ '! command -v flatpak >/dev/null || flatpak override --user --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons', "Exposing host cursor themes to flatpaks" ]

@@ -1,0 +1,8 @@
+[Unit]
+Description=Move old entries of ~/Downloads into ~/Downloads/@OLD
+
+[Service]
+Type=oneshot
+ExecStart=%h/bin/archive-old-downloads
+Nice=19
+IOSchedulingClass=idle

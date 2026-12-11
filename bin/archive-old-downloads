@@ -1,0 +1,47 @@
+#!/bin/bash
+# Usage: archive-old-downloads [-n] [DIR [DAYS]]    -n: dry run, only lists what would move
+# Moves each top-level entry of DIR (default ~/Downloads) into DIR/@OLD when neither the entry nor anything in it up
+# to 3 levels deep changed in the last DAYS (default 14) days.
+# A dir merges into the same-named dir in DIR/@OLD, a file already there is kept as name.~n~. Then removes the empty dirs in DIR/@OLD, bottom to top.
+# Entries named in ~/.config/archive-old-downloads/exclude (one per line, # comments) always stay.
+set -eufo pipefail
+
+dry=''
+[ "${1:-}" != '-n' ] || { dry=1; shift; }
+
+src="${1:-${HOME}/Downloads}"
+min=$(( ${2:-14} * 24 * 60 ))
+dst="${src}/@OLD"
+exclude="${XDG_CONFIG_HOME:-${HOME}/.config}/archive-old-downloads/exclude"
+
+declare -A keep=(['@OLD']=1)
+[ ! -f "${exclude}" ] || while IFS= read -r name || [ -n "${name}" ]; do
+    name="${name%/}"
+    [ -z "${name}" ] || [ "${name:0:1}" = '#' ] || keep["${name}"]=1
+done < "${exclude}"
+
+# Moves $1 into dir $2: a dir merges into a same-named dir there, any other name taken is kept as name.~n~
+archive() {
+    local to="$2/${1##*/}" child
+    if [ -d "$1" ] && [ ! -L "$1" ] && [ -d "${to}" ] && [ ! -L "${to}" ]; then
+        while IFS= read -rd '' child; do archive "${child}" "${to}"; done < <(find "$1" -mindepth 1 -maxdepth 1 -print0)
+        rmdir -- "$1"
+    else
+        mv -v --backup=numbered -T -- "$1" "${to}"
+    fi
+}
+
+[ -n "${dry}" ] || mkdir -p "${dst}"
+find "${src}" -mindepth 1 -maxdepth 1 -printf '%f\0' | while IFS= read -rd '' name; do
+    [ -z "${keep["${name}"]+x}" ] || continue
+    # ctime is checked too: wget and archive extraction keep an old mtime on a fresh file
+    [ -z "$(find "${src}/${name}" -maxdepth 3 \( -cmin "-${min}" -o -mmin "-${min}" \) -print -quit)" ] || continue
+    [ -z "${dry}" ] || { echo "would move: ${name}"; continue; }
+    archive "${src}/${name}" "${dst}"
+done
+
+if [ -n "${dry}" ]; then
+    find "${dst}" -mindepth 1 -type d -empty -printf 'would remove empty dir: %P\n' 2>/dev/null || true
+else
+    find "${dst}" -mindepth 1 -type d -empty -print -delete
+fi
