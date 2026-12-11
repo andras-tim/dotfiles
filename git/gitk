@@ -62,10 +62,10 @@ set wrapdefault none
 set geometry(main) 1920x1140+1920+0
 set geometry(state) normal
 set geometry(topwidth) 1920
-set geometry(topheight) 716
+set geometry(topheight) 751
 set geometry(pwsash0) "1160 1"
 set geometry(pwsash1) "1560 1"
-set geometry(botwidth) 688
-set geometry(botheight) 419
+set geometry(botwidth) 1260
+set geometry(botheight) 384
 set geometry(showrefs) 561x504+2568+295
 set permviews {}

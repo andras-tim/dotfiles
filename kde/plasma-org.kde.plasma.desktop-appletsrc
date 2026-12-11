@@ -47,8 +47,8 @@ immutability=1
 plugin=org.kde.plasma.digitalclock
 
 [Containments][2][Applets][22][Configuration]
-popupHeight=479
-popupWidth=838
+popupHeight=487
+popupWidth=846
 
 [Containments][2][Applets][22][Configuration][Appearance]
 customDateFormat=ddd, MMM d
@@ -76,8 +76,8 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][2][Applets][3][Configuration]
-popupHeight=613
-popupWidth=751
+popupHeight=621
+popupWidth=759
 
 [Containments][2][Applets][3][Configuration][ConfigDialog]
 DialogHeight=630
@@ -121,8 +121,8 @@ plugin=org.kde.plasma.systemmonitor.cpucore
 
 [Containments][2][Applets][33][Configuration]
 CurrentPreset=org.kde.plasma.systemmonitor
-popupHeight=297
-popupWidth=192
+popupHeight=301
+popupWidth=196
 
 [Containments][2][Applets][33][Configuration][Appearance]
 chartFace=org.kde.ksysguard.barchart
@@ -379,8 +379,8 @@ plugin=org.kde.plasma.systemmonitor.diskactivity
 
 [Containments][2][Applets][41][Configuration]
 CurrentPreset=org.kde.plasma.systemmonitor
-popupHeight=195
-popupWidth=171
+popupHeight=199
+popupWidth=175
 
 [Containments][2][Applets][41][Configuration][Appearance]
 chartFace=org.kde.ksysguard.linechart
@@ -471,8 +471,8 @@ immutability=1
 lastScreen=-1
 location=0
 plugin=org.kde.plasma.systemtray
-popupHeight=500
-popupWidth=516
+popupHeight=508
+popupWidth=524
 wallpaperplugin=org.kde.image
 
 [Containments][2][Applets][7][Applets][10]
