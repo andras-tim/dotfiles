@@ -119,6 +119,13 @@ if ! command -v node >/dev/null; then
     apt-get install -y nodejs
 fi
 npm install -g --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code
+# proot cannot connect to the ssh control socket it has just created ("Failed to connect to new control master"), and
+# ~/.ssh/config, shared with Termux, turns multiplexing on for GitHub: ssh in the container goes without it
+cat > /usr/local/bin/ssh <<'SSH'
+#!/bin/sh
+exec /usr/bin/ssh -o ControlMaster=no -o ControlPath=none "$@"
+SSH
+chmod 755 /usr/local/bin/ssh
 SETUP
 
     install -m 755 /dev/stdin "${PREFIX}/bin/claude" <<'WRAP'
