@@ -75,8 +75,10 @@ function install_claude_code() {
     # Newer @anthropic-ai/claude-code ships a glibc linux-arm64 native binary and no
     # arm64-android target, so we run it from inside a proot-distro ubuntu rootfs
     # via a thin wrapper. Termux $HOME and $PREFIX are auto-bound inside the
-    # container, so every entry uses `env -i` with an ubuntu-only PATH; otherwise
+    # container, so every entry uses `env -i` with an ubuntu PATH; otherwise
     # Termux's node/npm/bash (and this wrapper itself) shadow the ubuntu ones.
+    # Claude's PATH ends with the Termux bin dir: a tool only Termux has (gh, file, termux-*) still runs in the
+    # container, its binaries find their libs by RUNPATH.
     # Claude runs as the container user of the Termux uid, with the Termux name (proot-distro adds it as aid_<user>,
     # renamed here) and the Termux home at the same path as its home: one user, ~/.claude, ~/.ssh and git config for
     # both sides. It cannot write the npm package as that user, so the setup below (as root) is what updates it.
@@ -130,13 +132,14 @@ SETUP
 
     install -m 755 /dev/stdin "${PREFIX}/bin/claude" <<'WRAP'
 #!/bin/bash
-# Scrub Termux PATH so the wrapper doesn't re-resolve `claude` to itself inside
-# the container (Termux $HOME/$PREFIX is auto-bound → /data/.../usr/bin is visible).
+# Termux PATH goes last, so the wrapper doesn't re-resolve `claude` to itself inside
+# the container (Termux $HOME/$PREFIX is auto-bound → /data/.../usr/bin is visible),
+# and only the tools the container lacks come from Termux.
 # /sdcard and /storage are bound by proot-distro too; any other cwd falls back to $HOME.
 # No login shell: it would read the Termux rc files of the shared home.
 exec proot-distro login ubuntu --user "$(id -un)" --shared-tmp -- env -i \
     HOME="${HOME}" \
-    PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${PREFIX}/bin" \
     TERM="${TERM:-xterm-256color}" \
     LANG="${LANG:-C.UTF-8}" \
     ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}" \
