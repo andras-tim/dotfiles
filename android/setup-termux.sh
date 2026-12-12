@@ -30,7 +30,8 @@ function install_runtimes() {
         nodejs \
         python \
         python-cryptography \
-        python-lxml
+        python-lxml \
+        python-pillow
 }
 
 function install_build_toolchain() {
