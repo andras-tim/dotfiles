@@ -1,0 +1,10 @@
+id = "tia.pane-title"
+name = "Pane title"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Shows the terminal title of each pane on its border, like pane-border-format in tmux"
+platforms = ["linux", "macos"]
+
+# [[events]] has no pane.updated hook, so the script subscribes on the socket and runs as long as the server
+[[startup]]
+command = ["python3", "pane_title.py"]

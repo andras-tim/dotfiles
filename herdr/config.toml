@@ -1,0 +1,46 @@
+# Set up to feel like tmux.conf: only the differences from `herdr --default-config`.
+# Check: herdr config check; apply: herdr server reload-config
+onboarding = false
+
+[keys]
+# The herdr default stays first where it does not clash, the tmux key comes after it.
+# PageUp/PageDown are not bindable in 0.9.5, so ctrl+pgup/pgdn of tmux.conf cannot be kept.
+prefix = "ctrl+a"
+detach = ["prefix+q", "prefix+d"]
+new_tab = ["prefix+c", "ctrl+t"]
+# ctrl+shift: Termux takes ctrl+alt+arrows for its own drawer and sessions
+previous_tab = ["prefix+p", "ctrl+alt+left", "ctrl+shift+left"]
+next_tab = ["prefix+n", "ctrl+alt+right", "ctrl+shift+right"]
+rename_tab = ["prefix+shift+t", "prefix+comma"]
+close_tab = ["prefix+shift+x", "prefix+ampersand"]
+split_vertical = ["prefix+v", "prefix+%"]
+split_horizontal = ["prefix+minus", "prefix+\""]
+focus_pane_left = ["prefix+h", "prefix+left"]
+focus_pane_down = ["prefix+j", "prefix+down"]
+focus_pane_up = ["prefix+k", "prefix+up"]
+focus_pane_right = ["prefix+l", "prefix+right"]
+cycle_pane_next = ["prefix+tab", "prefix+o"]
+last_pane = "prefix+;"
+open_notification_target = "prefix+shift+o"  # default prefix+o, taken by cycle_pane_next
+
+[ui]
+status_indicators = "symbols"
+sidebar_start_collapsed = true
+prompt_new_tab_name = false
+tab_bar_position = "bottom"
+tab_bar_right = [
+    { type = "zoom" },
+    { type = "datetime", format = "%Y-%m-%d (%a) %H:%M" },
+    { type = "hostname" },
+]
+# The titles on the borders come from the pane-title plugin
+pane_borders = "always"
+pane_gaps = false
+window_title = "{terminal_title} [{workspace}:{tab}]"
+
+[ui.toast]
+delivery = "herdr"
+
+[theme]
+name = "one-dark"
+auto_switch = false

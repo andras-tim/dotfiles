@@ -38,6 +38,7 @@
       path: mc
       force: true
     ~/.gdbinit: gdbinit
+    ~/.config/herdr/config.toml: herdr/config.toml  # the dir holds herdr's sockets, logs and sessions
     ~/.quiltrc: quiltrc
     ~/.screenrc: screenrc
     ~/.tmux.conf: tmux.conf
@@ -57,4 +58,5 @@
 
 - shell:
     - command: [ "bin/check-requirements.sh zsh tmux fzf", "Checking requirements" ]
+    - command: [ "! command -v herdr >/dev/null || herdr plugin link herdr/pane-title >/dev/null", "Linking the herdr plugin" ]
       stderr: true
