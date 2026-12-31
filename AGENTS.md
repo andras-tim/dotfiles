@@ -58,7 +58,7 @@ For X11 terminals with no native "default command" option, prefer a `bin/<term>-
 
 Openbox keybindings (`openbox/rc.xml`) and menu (`openbox/menu.xml`) reference these wrappers, not the bare terminal binary.
 
-Alacritty does not use this pattern: its `[terminal] shell` config option sets the default command directly (`alacritty/alacritty.toml`), and `-e <cmd>` on the CLI still overrides it for one-off commands. No `bin/alacritty-tmux` needed or wanted.
+Alacritty does not use this pattern and sets no `[terminal] shell`: what starts in it is up to `zshrc` (herdr where it is installed, else the plain shell), and a `shell` here would win over that. No `bin/alacritty-tmux` needed or wanted.
 
 ## Xdefaults is for st
 

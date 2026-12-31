@@ -1,3 +1,23 @@
+# herdr instead of a plain shell on the console and in the terminal emulators, where herdr is installed. First, so a
+# shell that becomes herdr does not load the rest. A plain shell once: HERDR_AUTOSTART=0 alacritty; ssh, root, VS Code
+# and shells inside tmux always get one.
+if (( $+commands[herdr] )); then
+    if [[ -n ${HERDR_ENV} ]]; then
+        # The panes have the environment of the first herdr start: after a console login no display, after a new
+        # graphical login the old one
+        (( $+commands[systemctl] )) && () {
+            local line
+            for line in ${(f)"$(timeout 2 systemctl --user show-environment 2>/dev/null)"}; do
+                [[ ${line} == (DISPLAY|WAYLAND_DISPLAY|XAUTHORITY)=* ]] && export "${line}"
+            done
+        }
+    elif [[ -z ${TMUX}${SSH_CONNECTION} && ${HERDR_AUTOSTART} != 0 && ${EUID} != 0 && -t 0 && -t 1 \
+        && -r /proc/${PPID}/comm && "$(</proc/${PPID}/comm)" == (login|alacritty|ghostty|konsole|xterm) ]]; then
+        # No exec: when herdr cannot start, this shell stays usable
+        herdr && exit
+    fi
+fi
+
 # Path to your oh-my-zsh configuration.
 export ZSH=${HOME}/.oh-my-zsh
 

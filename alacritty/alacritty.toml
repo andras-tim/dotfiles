@@ -42,6 +42,3 @@ white   = "#eeeeec"
 
 [scrolling]
 history = 100000
-
-[terminal]
-shell = { program = "tmux", args = ["new-session", "-A", "-s", "main"] }
